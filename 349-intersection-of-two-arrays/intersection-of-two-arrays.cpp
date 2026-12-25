@@ -1,6 +1,7 @@
 class Solution {
 public:
     vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
+        /*
         unordered_map<int, int> mp;
         vector<int> result;
         for (int x : nums1) {
@@ -13,6 +14,19 @@ public:
             }
         }
 
+        return result;
+        */
+        unordered_set<int> s;
+        vector<int> result;
+        for(int x:nums1){
+            s.insert(x);
+        }
+        for(int x: nums2){
+            if(s.count(x)){
+                result.push_back(x);
+                s.erase(x);
+            }
+        }
         return result;
     }
 };
